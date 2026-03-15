@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jhon Mar Garcera | Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --accent-color: #333333;
+            --particle-color: rgba(154, 205, 50, 0.7); 
+            --transition: 0.4s ease;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --accent-color: #f0f0f0;
+            --particle-color: rgba(154, 205, 50, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color var(--transition), color var(--transition);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 8px 16px;
+            cursor: pointer;
+            border: 2px solid yellowgreen;
+            background: transparent;
+            color: var(--text-color);
+            border-radius: 30px;
+            font-weight: bold;
+            z-index: 1000;
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+
+        .theme-toggle:hover {
+            background: yellowgreen;
+            color: #000;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .photo-card {
+            margin-top: 40px;
+            width: 170px; 
+            height: 170px;
+            border: 4px solid yellowgreen;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(154, 205, 50, 0.3);
+            transition: transform 0.3s ease;
+            background: var(--accent-color);
+        }
+
+        .photo-card:hover { transform: scale(1.05); }
+        .photo-card img { width: 100%; height: 100%; object-fit: cover; }
+
+        header {
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: clamp(1.4rem, 5vw, 2.3rem);
+            letter-spacing: 4px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            animation: breath 3s ease-in-out infinite;
+            color: yellowgreen;
+        }
+
+        .typing-container {
+            font-size: 0.95rem;
+            min-height: 1.6em;
+            opacity: 0.8;
+            letter-spacing: 1.5px;
+        }
+
+        #typed-output { border-right: 2px solid yellowgreen; padding-right: 5px; }
+
+        nav {
+            margin: 15px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            padding: 7px 12px;
+            border: 1px solid var(--text-color);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.65rem;
+        }
+
+        .nav-btn:hover { background-color: yellowgreen; border-color: yellowgreen; color: #000; }
+
+        .content-section {
+            display: none;
+            max-width: 650px; 
+            width: 90%;
+            padding: 25px; 
+            background: rgba(0, 0, 0, 0.85);
+            border: 1px solid yellowgreen;
+            margin-bottom: 30px;
+            backdrop-filter: blur(12px);
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        [data-theme="light"] .content-section { background: rgba(255, 255, 255, 0.9); }
+        .active { display: block; }
+
+        h2 {
+            border-left: 4px solid yellowgreen;
+            padding-left: 12px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+        }
+
+        p, li { 
+            line-height: 1.5; 
+            font-size: 0.88rem; 
+            margin-bottom: 10px; 
+        }
+
+        ul { margin-left: 18px; margin-bottom: 10px; }
+        li { margin-bottom: 5px; }
+
+        /* Contact Section Specific Styles */
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: rgba(154, 205, 50, 0.05);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.85rem;
+            transition: 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .contact-item:hover {
+            background: rgba(154, 205, 50, 0.15);
+            border-color: yellowgreen;
+            transform: translateX(5px);
+            color: yellowgreen;
+        }
+
+        .contact-icon {
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        @keyframes breath { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        footer { text-align: center; padding: 20px; font-size: 0.7rem; opacity: 0.6; }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">SWITCH LIGHT</button>
+
+    <div class="main-container">
+        <div class="photo-card">
+            <img src="profile.jpg" alt="Jhon Mar Garcera">
+        </div>
+
+        <header>
+            <h1>JHON MAR GARCERA</h1>
+            <div class="typing-container">
+                <span id="typed-output"></span>
+            </div>
+            
+            <nav>
+                <button class="nav-btn" onclick="showSection('about')">About Me</button>
+                <button class="nav-btn" onclick="showSection('profile')">Profile</button>
+                <button class="nav-btn" onclick="showSection('experience')">Experience</button>
+                <button class="nav-btn" onclick="showSection('skills')">Skills</button>
+                <button class="nav-btn" onclick="showSection('projects')">Projects</button>
+                <button class="nav-btn" onclick="showSection('contact')">Contact</button>
+            </nav>
+        </header>
+
+        <section id="about" class="content-section active">
+            <h2>About Me</h2>
+            <p>I am <strong>Jhon Mar Garcera</strong>, a dedicated tech enthusiast from Tabunan, Matnog, Sorsogon. Currently a student at CCDI Sorsogon City.</p>
+            <p>I specialize as a developer and <strong>Prompt Engineer</strong>, bridging the gap between human intent and machine execution. Committed to building innovative solutions at the forefront of the digital landscape.</p>
+        </section>
+
+        <section id="profile" class="content-section">
+            <h2>Profile</h2>
+            <p style="font-style: italic; color: yellowgreen;">"When the time is right, I the Lord will make it happen."</p>
+            <p>Keep the faith, God can do anything, for anyone, at any time, even when it feels impossible.<br><strong>ISAIAH 60:22</strong></p>
+        </section>
+
+        <section id="experience" class="content-section">
+            <h2>Experience</h2>
+            <p>Versatile Full-Stack Developer and Mobile App Specialist with skills in:</p>
+            <ul>
+                <li><strong>Mobile:</strong> Android Studio expert.</li>
+                <li><strong>Web:</strong> Responsive HTML5, CSS3, JS, and Python.</li>
+                <li><strong>Software:</strong> C# and C++ systems.</li>
+            </ul>
+        </section>
+
+        <section id="skills" class="content-section">
+            <h2>Skills</h2>
+            <p>Expertise in Cross-Platform Development and System Architecture.</p>
+            <p><strong>Main Stack:</strong> Android Studio, Full-Stack Web, C#, and C++.</p>
+            <p><strong>Specialty:</strong> Prompt Engineering and AI Workflow Integration.</p>
+        </section>
+
+        <section id="projects" class="content-section">
+            <h2>Projects</h2>
+            <p>My work includes AI-driven solutions and logic-intensive systems. Check my GitHub for repositories on mobile applications and complex backend logic.</p>
+        </section>
+
+        <section id="contact" class="content-section">
+            <h2>Contact & Socials</h2>
+            <div class="contact-list">
+                <a href="mailto:jhonmargarcera00@gmail.com" class="contact-item">
+                    <span class="contact-icon">📧</span> Email: jhonmargarcera00@gmail.com
+                </a>
+                <a href="https://github.com/jhonmargarcera00-gar" target="_blank" class="contact-item">
+                    <span class="contact-icon">💻</span> GitHub: jhonmargarcera00-gar
+                </a>
+                <a href="https://www.facebook.com/jmgarcera25bkm" target="_blank" class="contact-item">
+                    <span class="contact-icon">🔵</span> Facebook: Jhon Mar Garcera
+                </a>
+                <a href="https://www.instagram.com/j.h.n.m.r_gard?igsh=MWNlOTk1MDZjZThibw==" target="_blank" class="contact-item">
+                    <span class="contact-icon">📸</span> Instagram: j.h.n.m.r_gard
+                </a>
+                <a href="https://www.youtube.com/@JHONMAR-z4s" target="_blank" class="contact-item">
+                    <span class="contact-icon">🎥</span> YouTube: @JHONMAR-z4s
+                </a>
+            </div>
+            <p style="margin-top: 20px; opacity: 0.6; text-align: center; font-size: 0.75rem;">Let's connect and build something great together.</p>
+        </section>
+
+        <footer>
+            &copy; 2026 JHON MAR GARCERA | Matnog, Sorsogon
+        </footer>
+    </div>
+
+    <script>
+        const textElement = document.getElementById("typed-output");
+        const phrases = ["Soon to be", "Full-Stack Developer", "Prompt Engineer", "Mobile App Specialist"];
+        let pIdx = 0, cIdx = 0, isDeleting = false, speed = 100;
+
+        function typeEffect() {
+            const current = phrases[pIdx];
+            textElement.textContent = isDeleting ? current.substring(0, cIdx--) : current.substring(0, cIdx++);
+            if (!isDeleting && cIdx > current.length) { isDeleting = true; speed = 2000; }
+            else if (isDeleting && cIdx === 0) { isDeleting = false; pIdx = (pIdx + 1) % phrases.length; speed = 500; }
+            else { speed = isDeleting ? 50 : 100; }
+            setTimeout(typeEffect, speed);
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo({ top: 100, behavior: 'smooth' });
+        }
+
+        function toggleTheme() {
+            const body = document.documentElement;
+            const btn = document.getElementById('themeBtn');
+            const isLight = body.getAttribute('data-theme') === 'light';
+            isLight ? body.removeAttribute('data-theme') : body.setAttribute('data-theme', 'light');
+            btn.innerText = isLight ? "SWITCH LIGHT" : "SWITCH DARK";
+        }
+
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const maxParticles = 90;
+        const connectionDist = 140;
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < maxParticles; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    size: Math.random() * 2 + 1
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const pColor = getComputedStyle(document.documentElement).getPropertyValue('--particle-color');
+            ctx.fillStyle = "yellowgreen"; 
+            ctx.strokeStyle = pColor;
+
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    let p2 = particles[j];
+                    let dx = p.x - p2.x;
+                    let dy = p.y - p2.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < connectionDist) {
+                        ctx.globalAlpha = 1 - (distance / connectionDist);
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                        ctx.globalAlpha = 1;
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas(); animate(); typeEffect();
+    </script>
+</body>
+</html>
